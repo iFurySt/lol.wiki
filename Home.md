@@ -26,3 +26,48 @@ func main() {
 	_ = s
 }
 ```
+
+## map
+### Keys
+Get the all keys in the map struct.
+```go
+package main
+
+import (
+	"fmt"
+	"github.com/ifuryst/lol"
+)
+
+func main() {
+	users := map[string]int{
+		"Jack":       18,
+		"Tom":        21,
+		"Heisenberg": 48,
+	}
+	fmt.Println(lol.Keys(users))
+	// Output:
+	// [Jack Tom Heisenberg]
+}
+```
+
+### Values
+Get the all values in the map struct.
+```go
+package main
+
+import (
+	"fmt"
+	"github.com/ifuryst/lol"
+)
+
+func main() {
+	users := map[string]int{
+		"Jack":       18,
+		"Tom":        21,
+		"Heisenberg": 48,
+	}
+	fmt.Println(lol.Values(users))
+	// Output:
+	// [18 21 48]
+}
+```
