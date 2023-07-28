@@ -111,3 +111,135 @@ func main() {
 }
 ```
 
+## slice
+### SortSlice
+Just an alias for `slices.Sort` in `golang.org/x/exp/slices`.
+```go
+package main
+
+import (
+	"fmt"
+	"github.com/ifuryst/lol"
+)
+
+func main() {
+	s := lol.UniqSlice([]int{3, 1, 5}, []int{2, 5, 1})
+	lol.SortSlice(s)
+	fmt.Println(s)
+	// Output:
+	// [1 2 3 5]
+}
+```
+
+### MergeSlice
+Merge the slices while keeping the elements not duplicated and not sorted according to the first time they are seen in the slice, and then return the merged slice.
+```go
+package main
+
+import (
+	"fmt"
+	"github.com/ifuryst/lol"
+)
+
+func main() {
+	s := lol.MergeSlice([]int{3, 1, 5}, []int{2, 5, 1})
+	fmt.Println(s)
+	// Output:
+	// [3 1 5 2 5 1]
+}
+```
+
+### UniqSlice & Union
+Remove the duplications while keeping the elements not sorted according to the first time they are seen in the slice, and return the slice that contains all unique elements.
+```go
+package main
+
+import (
+	"fmt"
+	"github.com/ifuryst/lol"
+)
+
+func main() {
+	s := lol.UniqSlice([]int{3, 1, 5}, []int{2, 5, 1})
+	fmt.Println(s)
+	// Output:
+	// [3 1 5 2]
+}
+```
+
+### Intersection
+Get the intersection sets of multiple elements.
+```go
+package main
+
+import (
+	"fmt"
+	"github.com/ifuryst/lol"
+)
+
+func main() {
+	s := lol.Intersection([]int{3, 1, 5}, []int{2, 5, 1}, []int{5, 4, 2})
+	fmt.Println(s)
+	// Output:
+	// [5]
+}
+```
+
+### Difference
+Get the difference sets between a to b.
+```go
+package main
+
+import (
+	"fmt"
+	"github.com/ifuryst/lol"
+)
+
+func main() {
+	s := lol.Difference([]int{3, 1, 5}, []int{2, 5, 1})
+	fmt.Println(s)
+	// Output:
+	// [3]
+}
+```
+
+### Map
+Apply the function to all the elements in the slice.
+```go
+package main
+
+import (
+	"fmt"
+	"github.com/ifuryst/lol"
+)
+
+func main() {
+	s := lol.Map([]int{3, 1, 5}, func(v int) int {
+		return v * v
+	})
+	fmt.Println(s)
+	// Output:
+	// [9 1 25]
+}
+```
+
+### Reduce & ReduceRight
+Accumulate and combine elements through a function into a single value. You can specify an initial value.
+ `ReduceRight` is like `Reduce` but the order is from right(high index) to left(low index)
+```go
+package main
+
+import (
+	"fmt"
+	"github.com/ifuryst/lol"
+)
+
+func main() {
+	s := lol.Reduce([]int{3, 1, 5}, func(c, v, i int) int {
+		return c + v*i
+	}, 0)
+	fmt.Println(s)
+	// Output:
+	// 11
+}
+```
