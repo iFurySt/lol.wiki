@@ -71,3 +71,43 @@ func main() {
 	// [18 21 48]
 }
 ```
+
+## math
+### Abs
+Get the absolute value of the given number.
+```go
+package main
+
+import (
+	"fmt"
+	"github.com/ifuryst/lol"
+)
+
+func main() {
+	n := -3
+	fmt.Println(lol.Abs(n))
+	// Output:
+	// 3
+}
+```
+
+### Max & Min
+Get the maximum or minimum number from the given numbers.
+```go
+package main
+
+import (
+	"fmt"
+	"github.com/ifuryst/lol"
+)
+
+func main() {
+	i, j := -3, 3
+	fmt.Println(lol.Max(i, j))
+	fmt.Println(lol.Min(i, j))
+	// Output:
+	// 3
+	// -3
+}
+```
+
