@@ -1,4 +1,4 @@
-Welcome to the lol wiki!
+Welcome to the 👾 lol wiki!
 
 ## bool
 
