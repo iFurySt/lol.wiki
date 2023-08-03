@@ -223,6 +223,32 @@ func main() {
 }
 ```
 
+### MapTo
+Same as Map, but it can return another type of slice.
+```go
+package main
+
+import (
+	"fmt"
+	"github.com/ifuryst/lol"
+)
+
+func main() {
+	type user struct {
+		name string
+		age  uint8
+	}
+	res := lol.MapTo([]user{
+		{"Heisenberg", 35},
+		{"Hank", 32},
+		{"Saul", 33},
+	}, func(u user) string { return u.name })
+	fmt.Println(res)
+	// Output:
+	// [Heisenberg Hank Saul]
+}
+```
+
 ### Reduce & ReduceRight
 Accumulate and combine elements through a function into a single value. You can specify an initial value.
  `ReduceRight` is like `Reduce` but the order is from right(high index) to left(low index)
@@ -241,5 +267,47 @@ func main() {
 	fmt.Println(s)
 	// Output:
 	// 11
+}
+```
+
+### Include
+Check if the slice includes the element.
+```go
+package main
+
+import (
+	"fmt"
+	"github.com/ifuryst/lol"
+)
+
+func main() {
+	res1 := lol.Include([]int{1, 7, 3, 4}, 3)
+	res2 := lol.Include([]string{"1", "7", "3", "4"}, "x")
+	fmt.Println(res1)
+	fmt.Println(res2)
+	// Output:
+	// true
+	// false
+}
+```
+
+### Index & LastIndex
+Get the index of the element in the slice. The `Index` traverses from left to right, and the `LastIndex` is reversed.
+```go
+package main
+
+import (
+	"fmt"
+	"github.com/ifuryst/lol"
+)
+
+func main() {
+	res1 := lol.Index([]int{1, 7, 3, 4, 3}, 3)
+	res2 := lol.LastIndex([]int{1, 7, 3, 4, 3}, 3)
+	fmt.Println(res1)
+	fmt.Println(res2)
+	// Output:
+	// 2
+	// 4
 }
 ```
