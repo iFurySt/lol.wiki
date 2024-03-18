@@ -203,6 +203,37 @@ func main() {
 }
 ```
 
+### FindSliceDeltas
+Find the added, removed, updated and unchanged items between s1 and s2.
+```go
+package main
+
+import (
+	"fmt"
+
+	"github.com/ifuryst/lol"
+)
+
+func main() {
+	added, removed, updated, unchanged := lol.FindSliceDeltas([]int{1, 4, 7, 11}, []int{4, 1, 2}, func(t int) int {
+		return t
+	}, func(v1 int, v2 int) bool {
+		return v1 == v2
+	}, FindSliceDeltasOptions[int, int]{Compare: func(a, b int) int {
+		return a - b
+	}})
+	fmt.Println(added)
+	fmt.Println(removed)
+	fmt.Println(updated)
+	fmt.Println(unchanged)
+	// Output:
+	// [2]
+	// [7 11]
+	// []
+	// [1 4]
+}
+```
+
 ### Map
 Apply the function to all the elements in the slice.
 ```go
